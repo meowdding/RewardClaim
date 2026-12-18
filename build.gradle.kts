@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 plugins {
     idea
-    kotlin("jvm") version "2.3.0"
+    kotlin("jvm") version "2.4.10"
     alias(libs.plugins.loom)
 }
 
@@ -15,18 +15,9 @@ java {
     withSourcesJar()
 }
 
-loom {
-    runs {
-        getByName("client") {
-            vmArg("-Ddevauth.enabled=true")
-        }
-    }
-}
-
 repositories {
     maven(url = "https://maven.teamresourceful.com/repository/maven-public/")
     maven(url = "https://repo.hypixel.net/repository/Hypixel/")
-    maven(url = "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1")
     maven(url = "https://api.modrinth.com/maven")
 }
 
@@ -45,8 +36,6 @@ dependencies {
     include(libs.hypixelapi)
     include(libs.olympus)
     include(libs.rlib)
-
-    runtimeOnly(libs.devauth)
 }
 
 tasks.processResources {
