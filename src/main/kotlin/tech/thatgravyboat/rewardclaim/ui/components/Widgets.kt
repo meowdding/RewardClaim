@@ -19,7 +19,7 @@ class LayoutWidgetRenderer<T : AbstractWidget>(
         layout.withPosition(ctx.x, ctx.y)
         layout.build { widget ->
             widget.width = ctx.width
-            widget.extractRenderState(graphics, mouseX, mouseY, partialTick)
+            widget.extractRenderState(graphics)
         }
     }
 
@@ -27,8 +27,8 @@ class LayoutWidgetRenderer<T : AbstractWidget>(
 
 class RenderWidget(val renderer: WidgetRenderer<AbstractWidget>) : BaseWidget() {
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
-        renderer.render(graphics, WidgetRendererContext(this, mouseX, mouseY), partialTick)
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+        renderer.render(graphics, WidgetRendererContext(this, graphics.mouseX(), graphics.mouseY()))
     }
 }
 

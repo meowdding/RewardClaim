@@ -8,8 +8,8 @@ import earth.terrarium.olympus.client.images.BuiltinImageProviders
 import earth.terrarium.olympus.client.layouts.Layouts
 import earth.terrarium.olympus.client.ui.UIConstants
 import earth.terrarium.olympus.client.utils.State
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.AbstractWidget
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.util.ARGB
 import tech.thatgravyboat.rewardclaim.data.Language
@@ -84,7 +84,7 @@ fun <T : AbstractWidget> RewardButtonWidgetRenderer(
             val texture = if (state.get() == reward) UIConstants.PRIMARY_BUTTON else UIConstants.DARK_BUTTON
 
             graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED, texture.get(ctx.widget.active, ctx.widget.isHoveredOrFocused),
+                GuiPipeline.TEXTURED, texture.get(ctx.widget.active, ctx.widget.isHighlighted),
                 ctx.x, ctx.y, ctx.width, ctx.height
             )
         },
